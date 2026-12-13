@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ocr_account_rule_user,ocr.account.rule user,model_ocr_account_rule,account.group_account_user,1,1,1,0
+access_ocr_account_rule_manager,ocr.account.rule manager,model_ocr_account_rule,account.group_account_manager,1,1,1,1
+access_ocr_invoice_review_user,ocr.invoice.review user,model_ocr_invoice_review,account.group_account_user,1,1,1,1
+access_ocr_invoice_review_line_user,ocr.invoice.review.line user,model_ocr_invoice_review_line,account.group_account_user,1,1,1,1

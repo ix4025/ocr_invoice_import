@@ -1,0 +1,20 @@
+<odoo>
+    <record id="rule_ocr_account_rule_company" model="ir.rule">
+        <field name="name">OCR account rules by allowed company</field>
+        <field name="model_id" ref="model_ocr_account_rule"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('account.group_account_user'))]"/>
+    </record>
+    <record id="rule_ocr_invoice_review_company" model="ir.rule">
+        <field name="name">OCR invoice reviews by allowed company</field>
+        <field name="model_id" ref="model_ocr_invoice_review"/>
+        <field name="domain_force">[('move_id.company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('account.group_account_user'))]"/>
+    </record>
+    <record id="rule_ocr_invoice_review_line_company" model="ir.rule">
+        <field name="name">OCR invoice review lines by allowed company</field>
+        <field name="model_id" ref="model_ocr_invoice_review_line"/>
+        <field name="domain_force">[('review_id.move_id.company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('account.group_account_user'))]"/>
+    </record>
+</odoo>

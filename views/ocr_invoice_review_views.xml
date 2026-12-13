@@ -1,0 +1,48 @@
+<odoo>
+  <record id="view_ocr_invoice_review_form" model="ir.ui.view">
+    <field name="name">ocr.invoice.review.form</field>
+    <field name="model">ocr.invoice.review</field>
+    <field name="arch" type="xml">
+      <form string="Revisar factura OCR">
+        <sheet>
+          <field name="move_id" invisible="1"/>
+          <group>
+            <field name="partner_id"/>
+            <field name="document_type_id"/>
+            <field name="document_letter" readonly="1"/>
+            <field name="ref"/>
+            <field name="invoice_date"/>
+            <field name="invoice_date_due"/>
+          </group>
+          <field name="line_ids">
+            <tree editable="bottom">
+              <field name="name"/>
+              <field name="product_id"/>
+              <field name="quantity"/>
+              <field name="price_unit"/>
+              <field name="account_id"/>
+              <field name="tax_ids" widget="many2many_tags"/>
+            </tree>
+          </field>
+          <group string="Control de totales">
+            <field name="currency_id" invisible="1"/>
+            <field name="document_total"/>
+            <field name="document_subtotal" readonly="1"/>
+            <field name="document_tax" readonly="1"/>
+            <field name="calculated_total" readonly="1"/>
+            <field name="difference" readonly="1" decoration-danger="difference != 0"/>
+          </group>
+          <group string="Consumo de IA (esta lectura)">
+            <field name="ocr_ai_model" readonly="1"/>
+            <field name="ocr_prompt_tokens" readonly="1"/>
+            <field name="ocr_completion_tokens" readonly="1"/>
+          </group>
+        </sheet>
+        <footer>
+          <button name="action_confirm" type="object" string="Confirmar revisión y aprender cuentas" class="btn-primary"/>
+          <button string="Seguir revisando luego" special="cancel" class="btn-secondary"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

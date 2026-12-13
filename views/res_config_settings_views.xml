@@ -1,0 +1,18 @@
+<odoo>
+  <record id="res_config_settings_view_form_ocr" model="ir.ui.view">
+    <field name="name">res.config.settings.view.form.ocr.invoice</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//form" position="inside">
+        <app name="ocr_invoice_import" string="OCR de facturas" groups="account.group_account_manager">
+          <block title="Lectura con inteligencia artificial">
+            <setting string="Modelo OpenAI" help="El modelo seleccionado interpreta el texto que Tesseract extrae del PDF. El consumo de tokens se muestra en cada revisión OCR.">
+              <field name="ocr_openai_model"/>
+            </setting>
+          </block>
+        </app>
+      </xpath>
+    </field>
+  </record>
+</odoo>

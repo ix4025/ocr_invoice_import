@@ -1,0 +1,28 @@
+<odoo>
+    <record id="view_move_form_ocr_button" model="ir.ui.view">
+        <field name="name">account.move.form.ocr.button</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="ocr_review_state" widget="statusbar"
+                       statusbar_visible="processing,review,approved,error"
+                       invisible="move_type != 'in_invoice'"/>
+                <button name="action_ocr_invoice"
+                        type="object"
+                        string="Escanear OCR"
+                        class="btn-primary"
+                        invisible="move_type != 'in_invoice'"/>
+                <button name="action_open_ocr_review"
+                        type="object"
+                        string="Revisar OCR"
+                        class="btn-secondary"
+                        invisible="move_type != 'in_invoice' or ocr_review_state != 'review'"/>
+            </xpath>
+            <xpath expr="//sheet//group" position="inside">
+                <field name="ocr_processed_at" invisible="move_type != 'in_invoice'"/>
+                <field name="ocr_review_error" invisible="not ocr_review_error or move_type != 'in_invoice'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
